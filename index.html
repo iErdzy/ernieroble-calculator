@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clean Minimal Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="calculator-container">
+        <div class="calculator">
+            <div class="display">
+                <div id="error-message" class="error-text"></div>
+                <input type="text" id="calc-display" readonly placeholder="0">
+            </div>
+            
+            <div class="button-grid">
+                <button onclick="allClear()" class="btn-special">AC</button>
+                <button onclick="clearLast()" class="btn-special">C</button>
+                <button onclick="appendOperator('/')" class="btn-operator">÷</button>
+                <button onclick="appendOperator('*')" class="btn-operator">×</button>
+                
+                <button onclick="appendNumber('7')">7</button>
+                <button onclick="appendNumber('8')">8</button>
+                <button onclick="appendNumber('9')">9</button>
+                <button onclick="appendOperator('-')" class="btn-operator">−</button>
+                
+                <button onclick="appendNumber('4')">4</button>
+                <button onclick="appendNumber('5')">5</button>
+                <button onclick="appendNumber('6')">6</button>
+                <button onclick="appendOperator('+')" class="btn-operator">+</button>
+                
+                <button onclick="appendNumber('1')">1</button>
+                <button onclick="appendNumber('2')">2</button>
+                <button onclick="appendNumber('3')">3</button>
+                <button onclick="calculate()" class="btn-equal">=</button>
+                
+                <button onclick="appendNumber('0')" class="btn-zero">0</button>
+                <button onclick="appendNumber('.')">.</button>
+            </div>
+        </div>
+
+        <div class="history-panel">
+            <h3>History</h3>
+            <ul id="history-list">
+                <li class="empty-msg">No calculations yet</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

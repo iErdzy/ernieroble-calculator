@@ -1,0 +1,130 @@
+:root {
+    --bg-color: #f0f2f5;
+    --calc-bg: #ffffff;
+    --btn-gray: #f8f9fa;
+    --btn-hover: #e9ecef;
+    --operator-color: #ff9f0a;
+    --special-color: #acacaf;
+    --equal-color: #2ecc71;
+    --text-dark: #1c1c1e;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+}
+
+.calculator-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.calculator {
+    background: var(--calc-bg);
+    padding: 25px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    width: 320px;
+}
+
+#calc-display {
+    width: 100%;
+    border: none;
+    background: transparent;
+    font-size: 2.5rem;
+    text-align: right;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.error-text {
+    height: 18px;
+    font-size: 0.75rem;
+    color: #e74c3c;
+    text-align: right;
+    font-weight: 500;
+}
+
+/* THE GRID SYSTEM */
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    gap: 12px;
+}
+
+button {
+    height: 60px;
+    border-radius: 16px;
+    border: none;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--btn-gray);
+    transition: all 0.2s ease;
+}
+
+button:active {
+    transform: scale(0.95);
+}
+
+/* Specific Alignment Logic */
+.btn-zero {
+    grid-column: span 2; /* Makes '0' twice as wide */
+}
+
+.btn-equal {
+    grid-row: span 2; /* Makes '=' tall if desired, or keep as is */
+    background: var(--equal-color);
+    color: white;
+}
+
+.btn-operator {
+    background: var(--operator-color);
+    color: white;
+}
+
+.btn-special {
+    background: var(--special-color);
+    color: white;
+}
+
+/* History Panel Styling */
+.history-panel {
+    width: 260px;
+    background: white;
+    padding: 20px;
+    border-radius: 24px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    max-height: 480px;
+    overflow-y: auto;
+}
+
+#history-list {
+    padding: 0;
+    list-style: none;
+}
+
+.history-item {
+    padding: 12px;
+    border-bottom: 1px solid #f1f1f1;
+    cursor: pointer;
+    text-align: right;
+}
+
+.history-item:hover {
+    background: #f8f9fa;
+    border-radius: 8px;
+}
+
+.history-item span {
+    display: block;
+    color: #8e8e93;
+    font-size: 0.85rem;
+}
